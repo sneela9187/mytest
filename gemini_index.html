@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Personal Portfolio</title>
+    <meta name="description" content="Professional portfolio showcasing my experience, skills, and projects.">
+    <meta name="author" content="Your Name">
+    <meta name="keywords" content="Portfolio, UX, UI, Developer, Professional, Resume">
+    
+    <!-- Fonts: Inter for a clean, modern, highly legible UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Minimal custom CSS for things Tailwind doesn't cover natively out-of-the-box */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-200">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white" id="nav-brand">JD.</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition-colors">About</a>
+                <a href="#experience" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Experience</a>
+                <a href="#projects" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Projects</a>
+                <a href="#skills" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Skills</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Dark Mode">
+                    <i class="ph ph-moon text-xl dark:hidden"></i>
+                    <i class="ph ph-sun text-xl hidden dark:block text-yellow-400"></i>
+                </button>
+                <a id="nav-cta" href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-500 transition-colors">
+                    Let's Talk
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-16 sm:pt-32 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="py-12 sm:py-20 flex flex-col-reverse md:flex-row items-center gap-12">
+            <div class="flex-1 text-center md:text-left">
+                <p class="text-brand-600 dark:text-brand-500 font-medium mb-3 text-sm uppercase tracking-wider" id="hero-greeting">Hi, my name is</p>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-4" id="hero-name">
+                    Name Loading...
+                </h1>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-slate-500 dark:text-slate-400 mb-6" id="hero-title">
+                    Title Loading...
+                </h2>
+                <p class="max-w-2xl text-lg text-slate-600 dark:text-slate-400 mb-8 mx-auto md:mx-0" id="hero-tagline">
+                    Tagline loading...
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start" id="hero-socials">
+                    <!-- Social buttons injected here via JS -->
+                </div>
+            </div>
+            <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl flex-shrink-0">
+                <img id="hero-image" src="https://via.placeholder.com/400" alt="Profile Picture" class="w-full h-full object-cover">
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-slate-200 dark:border-slate-800 my-16">
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-24">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                <i class="ph ph-user text-brand-600 dark:text-brand-500"></i> About Me
+            </h3>
+            <div class="prose prose-lg dark:prose-invert text-slate-600 dark:text-slate-400 max-w-none" id="about-content">
+                <!-- About content injected here -->
+            </div>
+        </section>
+
+        <hr class="border-slate-200 dark:border-slate-800 my-16">
+
+        <!-- Experience Section -->
+        <section id="experience" class="scroll-mt-24">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-2">
+                <i class="ph ph-briefcase text-brand-600 dark:text-brand-500"></i> Experience
+            </h3>
+            <div class="space-y-8 border-l-2 border-slate-200 dark:border-slate-800 ml-3" id="experience-list">
+                <!-- Experience items injected here -->
+            </div>
+        </section>
+
+        <hr class="border-slate-200 dark:border-slate-800 my-16">
+
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-24">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-2">
+                <i class="ph ph-code text-brand-600 dark:text-brand-500"></i> Featured Projects
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-list">
+                <!-- Project cards injected here -->
+            </div>
+        </section>
+
+        <hr class="border-slate-200 dark:border-slate-800 my-16">
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-24">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-2">
+                <i class="ph ph-lightning text-brand-600 dark:text-brand-500"></i> Skills & Tools
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="skills-list">
+                <!-- Skills injected here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-slate-900 py-12 mt-12 border-t border-slate-800 text-center">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-4">What's Next?</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">
+                I'm currently looking for new opportunities. Whether you have a question, a project proposal, or just want to say hi, my inbox is always open!
+            </p>
+            <a id="footer-email-btn" href="#" class="inline-flex items-center justify-center px-6 py-3 border border-slate-700 rounded-lg shadow-sm text-base font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors mb-12">
+                Say Hello <i class="ph ph-paper-plane-tilt ml-2"></i>
+            </a>
+            <div class="flex justify-center space-x-6 mb-8" id="footer-socials">
+                <!-- Footer socials injected here -->
+            </div>
+            <p class="text-sm text-slate-500">
+                Designed & Built with <i class="ph ph-heart text-red-500"></i> using HTML & Tailwind.<br>
+                &copy; <span id="current-year"></span> <span id="footer-name"></span>. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         DYNAMIC DATA & RENDER ENGINE 
+         Update the JSON below to change the site content!
+         ========================================== -->
+    <script>
+        // 1. THE DATA (JSON STRUCTURE)
+        // Edit this object to instantly update your portfolio.
+        const portfolioData = {
+            personal: {
+                firstName: "Alex",
+                lastName: "Rivera",
+                role: "Senior UX/UI Engineer",
+                tagline: "I bridge the gap between design and engineering, crafting accessible, scalable, and intuitive digital experiences.",
+                email: "hello@alexrivera.com",
+                profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Replace with your image URL
+                socials: [
+                    { platform: "LinkedIn", url: "https://linkedin.com", icon: "ph-linkedin-logo" },
+                    { platform: "GitHub", url: "https://github.com", icon: "ph-github-logo" },
+                    { platform: "Dribbble", url: "https://dribbble.com", icon: "ph-dribbble-logo" }
+                ],
+                resumeLink: "#" // Link to a PDF file if you have one
+            },
+            about: `
+                <p class="mb-4">Hello! I'm Alex, a passionate product designer and frontend engineer based in San Francisco. I enjoy creating things that live on the internet, whether that be websites, applications, or anything in between.</p>
+                <p class="mb-4">My journey in digital design started back in 2015 when I decided to try editing custom Tumblr themes — turns out hacking together HTML & CSS taught me a lot about user experience!</p>
+                <p>Fast-forward to today, and I've had the privilege of working at an advertising agency, a start-up, and a huge corporation. My main focus these days is building accessible, inclusive products and digital experiences for a variety of clients.</p>
+            `,
+            experience: [
+                {
+                    title: "Lead UX Engineer",
+                    company: "TechNova Solutions",
+                    period: "2021 — Present",
+                    description: "Lead the frontend architecture and UI/UX design for a flagship SaaS platform serving 50k+ enterprise users. Mentored a team of 4 junior developers and established a company-wide design system."
+                },
+                {
+                    title: "Frontend Developer",
+                    company: "Creative Digital Agency",
+                    period: "2018 — 2021",
+                    description: "Developed and maintained code for in-house and client websites primarily using HTML, CSS, Sass, JavaScript, and React. Interfaced with clients on a weekly basis, providing technological expertise."
+                },
+                {
+                    title: "UI Designer",
+                    company: "Startup Inc",
+                    period: "2016 — 2018",
+                    description: "Created wireframes, interactive prototypes, and high-fidelity mockups for a mobile fintech application. Conducted user testing sessions to iterate on core flows."
+                }
+            ],
+            projects: [
+                {
+                    title: "Design System \"Aura\"",
+                    description: "An open-source React component library built with Tailwind CSS. Focuses on accessibility (WCAG 2.1 AA) and developer experience.",
+                    tags: ["React", "Storybook", "Tailwind CSS"],
+                    link: "#",
+                    github: "#"
+                },
+                {
+                    title: "FinTrack Dashboard",
+                    description: "A comprehensive financial dashboard application that helps users visualize their spending habits and investment growth over time.",
+                    tags: ["Vue.js", "D3.js", "Firebase"],
+                    link: "#",
+                    github: "#"
+                },
+                {
+                    title: "E-Commerce Redesign",
+                    description: "Complete UX overhaul for a boutique clothing brand, resulting in a 35% increase in mobile conversion rates.",
+                    tags: ["UX Research", "Figma", "Prototyping"],
+                    link: "#",
+                    github: null
+                },
+                {
+                    title: "TaskMaster Pro",
+                    description: "A lightweight productivity app featuring drag-and-drop kanban boards and real-time collaboration.",
+                    tags: ["Angular", "Node.js", "WebSockets"],
+                    link: "#",
+                    github: "#"
+                }
+            ],
+            skills: [
+                {
+                    category: "Design & UX",
+                    items: ["Figma", "Adobe Creative Suite", "Wireframing", "Prototyping", "User Research", "Design Systems", "Accessibility"]
+                },
+                {
+                    category: "Engineering",
+                    items: ["HTML5", "CSS3 / Sass", "Tailwind CSS", "JavaScript (ES6+)", "React.js", "TypeScript", "Git / GitHub"]
+                }
+            ]
+        };
+
+        // 2. THE RENDERING ENGINE
+        // This JavaScript reads the JSON above and injects it into the HTML DOM.
+        document.addEventListener('DOMContentLoaded', () => {
+            const d = portfolioData;
+
+            // Set Document Title
+            document.title = `${d.personal.firstName} ${d.personal.lastName} - ${d.personal.role}`;
+
+            // Hero Section
+            document.getElementById('nav-brand').innerText = `${d.personal.firstName.charAt(0)}${d.personal.lastName.charAt(0)}.`;
+            document.getElementById('hero-name').innerText = `${d.personal.firstName} ${d.personal.lastName}.`;
+            document.getElementById('hero-title').innerText = d.personal.role;
+            document.getElementById('hero-tagline').innerText = d.personal.tagline;
+            document.getElementById('hero-image').src = d.personal.profileImage;
+            
+            // Hero Socials & Buttons
+            let socialsHTML = `<a href="${d.personal.resumeLink}" target="_blank" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-lg shadow-sm transition-colors w-full sm:w-auto text-center">View Resume</a>`;
+            d.personal.socials.forEach(social => {
+                socialsHTML += `<a href="${social.url}" target="_blank" aria-label="${social.platform}" class="p-3 text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition-colors bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
+                    <i class="ph ${social.icon} text-2xl"></i>
+                </a>`;
+            });
+            document.getElementById('hero-socials').innerHTML = socialsHTML;
+
+            // About Section
+            document.getElementById('about-content').innerHTML = d.about;
+
+            // Experience Section
+            const expContainer = document.getElementById('experience-list');
+            let expHTML = '';
+            d.experience.forEach((job) => {
+                expHTML += `
+                <div class="relative pl-8 sm:pl-10 py-2 group">
+                    <div class="absolute left-[-9px] top-4 w-4 h-4 bg-slate-200 dark:bg-slate-700 border-2 border-white dark:border-slate-900 rounded-full group-hover:bg-brand-500 transition-colors"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white">${job.title} <span class="text-brand-600 dark:text-brand-500 font-normal">@ ${job.company}</span></h4>
+                        <span class="text-sm text-slate-500 font-mono mt-1 sm:mt-0">${job.period}</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400">${job.description}</p>
+                </div>`;
+            });
+            expContainer.innerHTML = expHTML;
+
+            // Projects Section
+            const projContainer = document.getElementById('projects-list');
+            let projHTML = '';
+            d.projects.forEach((proj) => {
+                let tagsHTML = proj.tags.map(tag => `<span class="px-3 py-1 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 text-xs font-medium rounded-full">${tag}</span>`).join('');
+                
+                let linksHTML = '';
+                if(proj.github) linksHTML += `<a href="${proj.github}" target="_blank" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"><i class="ph ph-github-logo text-2xl"></i></a>`;
+                if(proj.link) linksHTML += `<a href="${proj.link}" target="_blank" class="text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"><i class="ph ph-arrow-up-right text-2xl"></i></a>`;
+
+                projHTML += `
+                <div class="bg-white dark:bg-slate-800/50 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="ph ph-folder-open text-4xl text-brand-500"></i>
+                        <div class="flex gap-3">${linksHTML}</div>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">${proj.title}</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">${proj.description}</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        ${tagsHTML}
+                    </div>
+                </div>`;
+            });
+            projContainer.innerHTML = projHTML;
+
+            // Skills Section
+            const skillsContainer = document.getElementById('skills-list');
+            let skillsHTML = '';
+            d.skills.forEach(skillSet => {
+                let itemsHTML = skillSet.items.map(item => `<li class="flex items-center text-slate-600 dark:text-slate-400"><i class="ph ph-caret-right text-brand-500 mr-2"></i> ${item}</li>`).join('');
+                skillsHTML += `
+                <div class="bg-white dark:bg-slate-800/50 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/50">
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">${skillSet.category}</h4>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${itemsHTML}
+                    </ul>
+                </div>`;
+            });
+            skillsContainer.innerHTML = skillsHTML;
+
+            // Footer Setup
+            document.getElementById('footer-email-btn').href = `mailto:${d.personal.email}`;
+            document.getElementById('footer-name').innerText = `${d.personal.firstName} ${d.personal.lastName}`;
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            
+            let footerSocialsHTML = '';
+            d.personal.socials.forEach(social => {
+                footerSocialsHTML += `<a href="${social.url}" class="text-slate-500 hover:text-white transition-colors" aria-label="${social.platform}"><i class="ph ${social.icon} text-2xl"></i></a>`;
+            });
+            document.getElementById('footer-socials').innerHTML = footerSocialsHTML;
+        });
+
+        // 3. DARK MODE TOGGLE LOGIC
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        // Check local storage or system preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // Toggle icon inside button
+            themeToggleBtn.classList.add('animate-pulse');
+            setTimeout(() => themeToggleBtn.classList.remove('animate-pulse'), 300);
+
+            // if set via local storage previously
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            // if NOT set via local storage previously
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
